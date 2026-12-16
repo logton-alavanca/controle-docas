@@ -825,8 +825,14 @@ function render(){
   h+='';
 
   var tabs=[{key:"romaneio",label:"&#128196; Romaneio"+(state.romaneiosRascunhos.length?" ("+state.romaneiosRascunhos.length+")":""),color:"var(--blue)"},{key:"recebimento",label:"&#128229; Receb.",color:"var(--purple)"},{key:"caixas",label:"&#128230; Caixas",color:"var(--teal)"},{key:"b2b",label:"&#128203; B2B",color:"var(--indigo)"},{key:"cq",label:"&#9889; CQ",color:"var(--amber)"},{key:"insumos",label:"&#128713; Insumos",color:"var(--orange)"},{key:"registros",label:"&#128202; Reg.",color:"var(--navy)"}];
+  tabs.push({key:"bluecolor",label:"Bluecolor",color:"var(--blue)"});
   h+='<div class="tabs">';for(var ti=0;ti<tabs.length;ti++){var t=tabs[ti];h+='<button class="tab" style="background:'+(v===t.key?t.color:"var(--card)")+';color:'+(v===t.key?"#fff":"var(--muted)")+'" onclick="state.view=\''+t.key+'\';render()">'+t.label+'</button>';}h+='</div>';
   h+='<div class="content">';
+
+  if(v==="bluecolor"){
+    h+='<iframe title="Bluecolor — Entradas e Saídas" src="https://script.google.com/macros/s/AKfycbymP7ITYDiX7ZGgEFDQIMml47wC5OYHHfT5Zp6mFD86q-rh7kYoGhkf0H-BfFpL5-Nc/exec" '+
+       'style="display:block;width:100%;height:calc(100dvh - 145px);min-height:32rem;border:0;border-radius:12px;background:var(--card)"></iframe>';
+  }
 
   // ──── ROMANEIO ────
   if(v==="romaneio"){
